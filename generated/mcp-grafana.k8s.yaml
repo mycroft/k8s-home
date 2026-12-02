@@ -110,7 +110,7 @@ spec:
         kind: HelmRepository
         name: grafana-community
         namespace: flux-system
-      version: 0.38.0
+      version: 0.38.1
   install:
     createNamespace: false
     skipCRDs: false
