@@ -83,15 +83,6 @@ spec:
         disablePassword: false
         ensure: present
         login: true
-        name: n8n
-        passwordSecret:
-          name: postgres-n8n
-        superuser: false
-      - createdb: false
-        createrole: false
-        disablePassword: false
-        ensure: present
-        login: true
         name: grafana
         passwordSecret:
           name: postgres-grafana
@@ -653,105 +644,6 @@ spec:
   selector:
     secret:
       name: postgres-privatebin
-  updatePolicy: Replace
----
-apiVersion: generators.external-secrets.io/v1alpha1
-kind: Password
-metadata:
-  name: postgres-n8n
-  namespace: cnpg
-spec:
-  allowRepeat: true
-  digits: 6
-  length: 32
-  noUpper: false
-  symbols: 0
----
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: postgres-n8n
-  namespace: cnpg
-spec:
-  dataFrom:
-    - sourceRef:
-        generatorRef:
-          apiVersion: generators.external-secrets.io/v1alpha1
-          kind: Password
-          name: postgres-n8n
-  refreshInterval: "0"
-  target:
-    creationPolicy: Owner
-    deletionPolicy: Retain
-    immutable: false
-    name: postgres-n8n
-    template:
-      data:
-        dbname: n8n
-        host: postgres-rw.cnpg
-        password: "{{ .password }}"
-        postgres-password: "{{ .password }}"
-        url: postgres://n8n:{{ .password }}@postgres-rw.cnpg/n8n
-        username: n8n
-      engineVersion: v2
-      type: kubernetes.io/basic-auth
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
-  name: postgres-n8n
-  namespace: cnpg
-spec:
-  cluster:
-    name: postgres
-  name: n8n
-  owner: n8n
----
-apiVersion: external-secrets.io/v1alpha1
-kind: PushSecret
-metadata:
-  name: postgres-n8n
-  namespace: cnpg
-spec:
-  data:
-    - match:
-        remoteRef:
-          property: username
-          remoteKey: namespaces/n8n/postgresql-cnpg
-        secretKey: username
-    - match:
-        remoteRef:
-          property: password
-          remoteKey: namespaces/n8n/postgresql-cnpg
-        secretKey: password
-    - match:
-        remoteRef:
-          property: host
-          remoteKey: namespaces/n8n/postgresql-cnpg
-        secretKey: host
-    - match:
-        remoteRef:
-          property: dbname
-          remoteKey: namespaces/n8n/postgresql-cnpg
-        secretKey: dbname
-    - match:
-        remoteRef:
-          property: url
-          remoteKey: namespaces/n8n/postgresql-cnpg
-        secretKey: url
-    - match:
-        remoteRef:
-          property: postgres-password
-          remoteKey: namespaces/n8n/postgresql-cnpg
-        secretKey: postgres-password
-  deletionPolicy: None
-  refreshInterval: 1h
-  secretStoreRefs:
-    - kind: SecretStore
-      name: secretstore-vault
-  selector:
-    secret:
-      name: postgres-n8n
   updatePolicy: Replace
 ---
 apiVersion: generators.external-secrets.io/v1alpha1
