@@ -178,7 +178,6 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [LiteLLM](https://docs.litellm.ai/) — OpenAI-compatible proxy in front of llama-server on moonstone and OpenAI
 - [Memos](https://www.usememos.com/) — note taking
 - [MicroBin](https://microbin.eu/) — lightweight pastebin
-- [n8n](https://n8n.io/) — workflow automation
 - [Open WebUI](https://openwebui.com/) — AI chat interface
 - [Opengist](https://github.com/thomiceli/opengist) — GitHub Gist clone
 - [Outline](https://www.getoutline.com/) — team knowledge base

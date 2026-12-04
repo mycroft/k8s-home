@@ -253,7 +253,7 @@ See `docs/adding-new-app.md` for worked examples (stateless app, env vars + Vaul
 - **Storage**: Longhorn with `longhorn-crypto-global` storage class (hardcoded in StatefulSet helpers).
 - **Ingress**: Traefik with `cert-manager.io/cluster-issuer: letsencrypt-prod`. Three domains are in use:
   - `*.services.mkz.me` — the default for internal services
-  - `*.iop.cx` — public-facing hostnames (e.g. `todo`, `wiki`, `n8n`, `s3-api`); grep `charts/` for the current set rather than trusting a list here
+  - `*.iop.cx` — public-facing hostnames (e.g. `todo`, `wiki`, `s3-api`); grep `charts/` for the current set rather than trusting a list here
   - `*.lan.mkz.me` — LAN-only hosts
 - **Tailnet-only services**: `chart.NewTailscaleIngress(host, svc, port)` serves a service at `https://<host>.<tailnet>.ts.net` through the Tailscale operator (`charts/infra/tailscale.go`), bypassing Traefik and cert-manager. `policies/ingress.rego` exempts Ingresses of class `tailscale` from the issuer and domain rules. Setup and caveats: `docs/tailscale.md`.
 - **Multi-host ingress**: a chart may declare several hostnames (`Ingresses: []string{...}` / `NewAppIngresses`). When it does, check whether the app needs the full host list elsewhere in its config — CORS allow-lists in particular. See `charts/apps/vikunja.go`, which derives `VIKUNJA_CORS_ORIGINS` from the ingress list so a new hostname needs only one edit.
