@@ -263,7 +263,7 @@ spec:
         kind: HelmRepository
         name: authentik
         namespace: flux-system
-      version: 2026.8.7
+      version: 2026.11.0
   install:
     createNamespace: false
     skipCRDs: false
