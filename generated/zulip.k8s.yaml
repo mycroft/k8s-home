@@ -298,7 +298,7 @@ spec:
             - memcached
             - --memory-limit=256
           env: []
-          image: memcached:1.6.45
+          image: memcached:1.6.46
           name: memcached
           volumeMounts: []
       volumes: []
