@@ -52,7 +52,7 @@ spec:
         kind: HelmRepository
         name: controlplaneio-fluxcd
         namespace: flux-system
-      version: 0.64.0
+      version: 0.64.1
   install:
     createNamespace: false
     skipCRDs: false
