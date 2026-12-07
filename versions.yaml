@@ -1,6 +1,6 @@
 helmcharts:
   aqua/harbor-scanner-trivy: 0.17.0
-  aquasecurity/trivy-operator: 0.38.1
+  aquasecurity/trivy-operator: 0.39.0
   authentik/authentik: 2026.11.0
   calibre-web/calibre-web: 24.0.0
   cnpg/cloudnative-pg: 0.29.2
