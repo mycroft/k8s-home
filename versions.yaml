@@ -69,7 +69,7 @@ images:
   ghcr.io/hoarder-app/hoarder: 0.36.0
   ghcr.io/home-assistant/home-assistant: 2026.12.1
   ghcr.io/karakeep-app/karakeep-chrome: 154.0.8037.57-r1
-  ghcr.io/open-webui/open-webui: 0.13.5
+  ghcr.io/open-webui/open-webui: 0.14
   ghcr.io/thomiceli/opengist: 1.16.0
   jhaals/yopass: 17.0.0
   linuxserver/bookstack: v25.12.8-ls249
