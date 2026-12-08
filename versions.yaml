@@ -48,7 +48,7 @@ helmcharts:
   tailscale/tailscale-operator: 1.106.4
   vmware-tanzu/velero: 12.2.5
   wiremind/karma: 2.13.2
-  zulip/zulip: 2.8.0
+  zulip/zulip: 2.9.0
 images:
   corentinth/it-tools: 2024.10.22-7ca5933
   danielszabo99/microbin: 2.1.4
