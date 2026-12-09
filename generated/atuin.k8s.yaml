@@ -71,7 +71,7 @@ spec:
                 secretKeyRef:
                   key: url
                   name: postgresql
-          image: ghcr.io/atuinsh/atuin:18.26.0
+          image: ghcr.io/atuinsh/atuin:18.27.0
           name: atuin
       securityContext:
         runAsNonRoot: true
