@@ -45,7 +45,7 @@ helmcharts:
   temporal/temporal: 1.9.0
   scylla/scylla-operator: v1.20.0
   sealed-secrets/sealed-secrets: 2.22.0
-  tailscale/tailscale-operator: 1.106.4
+  tailscale/tailscale-operator: 1.106.5
   vmware-tanzu/velero: 12.2.5
   wiremind/karma: 2.13.2
   zulip/zulip: 2.10.0
