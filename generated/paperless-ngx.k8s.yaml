@@ -222,7 +222,7 @@ spec:
                 secretKeyRef:
                   key: key
                   name: secret
-          image: paperlessngx/paperless-ngx:3.6.0
+          image: paperlessngx/paperless-ngx:3.6.1
           name: paperless-ngx
           volumeMounts:
             - mountPath: /usr/src/paperless/data
