@@ -245,7 +245,7 @@ spec:
                 secretKeyRef:
                   key: password
                   name: rabbitmq
-          image: rabbitmq:4.4.1
+          image: rabbitmq:4.4.2
           name: rabbitmq
           volumeMounts:
             - mountPath: /var/lib/rabbitmq
@@ -298,7 +298,7 @@ spec:
             - memcached
             - --memory-limit=256
           env: []
-          image: memcached:1.6.46
+          image: memcached:1.6.47
           name: memcached
           volumeMounts: []
       volumes: []
