@@ -93,7 +93,7 @@ images:
   thomseddon/traefik-forward-auth: 2.2.0
   vaultwarden/server: 1.37.5
   velero/velero-plugin-for-aws: v1.15.0
-  vikunja/vikunja: 2.8.0
+  vikunja/vikunja: 2.9.1
   wallabag/wallabag: 2.6.17
 patterns:
   images:
