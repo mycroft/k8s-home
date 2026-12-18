@@ -6,7 +6,7 @@ helmcharts:
   cnpg/cloudnative-pg: 0.30.0
   controlplaneio-fluxcd/flux-operator-mcp: 0.65.0
   dex/dex: 0.26.0
-  external-secrets/external-secrets: 2.15.0
+  external-secrets/external-secrets: 3.0.0
   falcosecurity/falco: 9.2.2
   garage/garage: 2.6.0
   grafana-community/grafana-mcp: 0.46.0
