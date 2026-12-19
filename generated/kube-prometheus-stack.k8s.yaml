@@ -349,36 +349,18 @@ data:
     kubeApiServer:
       enabled: true
 
+    # k3s runs the scheduler, controller-manager and kube-proxy inside the server
+    # process, and every one of their metrics endpoints serves that process' whole
+    # registry: scraping them repeats the kubeApiServer scrape (~137k samples) three
+    # more times. Their metrics stay available under job="apiserver".
     kubeControllerManager:
-      enabled: true
-      endpoints:
-      - 10.0.0.2
-      service:
-        enabled: true
-        port: 10257
-        targetPort: 10257
-      serviceMonitor:
-        enabled: true
-        https: true
-        insecureSkipVerify: true
+      enabled: false
 
     kubeScheduler:
-      enabled: true
-      endpoints:
-      - 10.0.0.2
-      service:
-        enabled: true
-        port: 10259
-        targetPort: 10259
-      serviceMonitor:
-        enabled: true
-        https: true
-        insecureSkipVerify: true
+      enabled: false
 
     kubeProxy:
-      enabled: true
-      endpoints:
-      - 10.0.0.2
+      enabled: false
 
 
     additionalPrometheusRulesMap:
