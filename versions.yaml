@@ -14,7 +14,6 @@ helmcharts:
   grafana-community/loki: 22.6.0
   grafana-community/tempo: 3.2.2
   grafana/alloy: 1.17.0
-  grafana/promtail: 6.16.0
   hashicorp/vault: 0.35.0
   homelab-oci/agent-nexus: 0.1.11
   homelab-oci/ai-nexus: 0.1.33

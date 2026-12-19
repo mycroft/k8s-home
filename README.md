@@ -208,7 +208,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 
 ### Disabled
 
-Defined in `charts/` but commented out in `charts/homelab.go`: Falco, Kyverno, MinIO, ScyllaDB, MariaDB, OpenSearch, Capacitor, Linkerd, Promtail, Jaeger, BookStack, Emojivoto, Redmine, Snippet Box, Wiki.js and Heimdall.
+Defined in `charts/` but commented out in `charts/homelab.go`: Falco, Kyverno, MinIO, ScyllaDB, MariaDB, OpenSearch, Capacitor, Linkerd, Jaeger, BookStack, Emojivoto, Redmine, Snippet Box, Wiki.js and Heimdall.
 
 ## Adding an App
 
