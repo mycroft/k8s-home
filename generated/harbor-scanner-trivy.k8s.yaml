@@ -129,6 +129,15 @@ data:
       repository: goharbor/trivy-adapter-photon
       tag: v2.16.0
 
+    # The image's entrypoint runs Harbor's install_cert.sh before the scanner; it
+    # copies /etc/pki/tls/certs/ca-bundle.crt into /home/scanner and rewrites it, so
+    # the chart's default read-only root filesystem makes the container exit at start
+    # ("cp: /home/scanner/ca-bundle.crt.original: Read-only file system"). Both paths
+    # are owned by the scanner user in the image.
+    securityContext:
+      privileged: false
+      readOnlyRootFilesystem: false
+
     scanner:
       redis:
         poolURL: "redis://harbor-scanner-trivy-redis-svc-c8371f05:6379"
