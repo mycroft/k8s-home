@@ -14,6 +14,10 @@ operator:
   infraAssessmentScannerEnabled: false
   clusterComplianceEnabled: false
   exposedSecretScannerEnabled: false
+  # SBOM reports were the largest objects in etcd (~105 MiB for ~450 reports)
+  # and the apiserver caches them all. Nothing reads them: Dependency-Track
+  # gets its SBOMs from k8s-home-sbom (syft). Vulnerability scans still run.
+  sbomGenerationEnabled: false
 
 # The operator reads its trivy-operator ConfigMap (where trivyOperator.*
 # lands) only at startup, and the chart only rolls the pod when the separate
