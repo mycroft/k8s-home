@@ -13,10 +13,6 @@ func NewLokiChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 	chart := builder.NewChart(namespace)
 	chart.NewNamespace(namespace)
 
-	kubehelpers.CreateSecretStore(chart.Cdk8sChart, namespace)
-
-	kubehelpers.CreateExternalSecret(chart.Cdk8sChart, namespace, "minio")
-
 	chart.CreateHelmRelease(
 		namespace,
 		repositoryName,
