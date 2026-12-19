@@ -6,7 +6,7 @@ import (
 
 func NewTempoChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 	namespace := "tempo"
-	repositoryName := "grafana"
+	repositoryName := "grafana-community"
 	chartName := "tempo"
 	releaseName := "tempo"
 

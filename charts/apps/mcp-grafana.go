@@ -29,11 +29,6 @@ func NewMCPGrafanaChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 	kubehelpers.CreateSecretStore(chart.Cdk8sChart, namespace)
 	kubehelpers.CreateExternalSecret(chart.Cdk8sChart, namespace, "mcp-grafana")
 
-	chart.CreateHelmRepository(
-		repositoryName,
-		"https://grafana-community.github.io/helm-charts",
-	)
-
 	chart.CreateHelmRelease(
 		namespace,
 		repositoryName,
