@@ -28,7 +28,7 @@ metadata:
   namespace: tempo
 data:
   values.yaml: |
-    # https://github.com/grafana/helm-charts/blob/main/charts/tempo/values.yaml
+    # https://github.com/grafana-community/helm-charts/blob/main/charts/tempo/values.yaml
 
     replicas: 1
 
@@ -56,9 +56,9 @@ spec:
       chart: tempo
       sourceRef:
         kind: HelmRepository
-        name: grafana
+        name: grafana-community
         namespace: flux-system
-      version: 1.24.4
+      version: 3.2.2
   install:
     createNamespace: false
     skipCRDs: false

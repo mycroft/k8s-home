@@ -42,15 +42,6 @@ spec:
       engineVersion: v2
       type: Opaque
 ---
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: grafana-community
-  namespace: flux-system
-spec:
-  interval: 1m0s
-  url: https://grafana-community.github.io/helm-charts
----
 apiVersion: v1
 kind: ConfigMap
 metadata:
