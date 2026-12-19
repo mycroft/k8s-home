@@ -11,9 +11,9 @@ helmcharts:
   falcosecurity/falco: 9.2.2
   garage/garage: 2.6.0
   grafana-community/grafana-mcp: 0.47.0
+  grafana-community/loki: 22.6.0
   grafana-community/tempo: 3.2.2
   grafana/alloy: 1.17.0
-  grafana/loki: 7.7.0
   grafana/promtail: 6.16.0
   hashicorp/vault: 0.35.0
   homelab-oci/agent-nexus: 0.1.11

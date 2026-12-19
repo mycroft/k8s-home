@@ -1,4 +1,4 @@
-# https://github.com/grafana/loki/blob/main/production/helm/loki/values.yaml
+# https://github.com/grafana-community/helm-charts/blob/main/charts/loki/values.yaml
 loki:
   auth_enabled: false
   commonConfig:
@@ -25,7 +25,7 @@ loki:
       ruler: loki_ruler
       admin: loki_admin
 
-deploymentMode: SingleBinary
+deploymentMode: Monolithic
 
 singleBinary:
   replicas: 1
@@ -46,8 +46,6 @@ monitoring:
     enabled: true
   serviceMonitor:
     enabled: true
-    metricsInstance:
-      enabled: false
 
 lokiCanary:
   enabled: false

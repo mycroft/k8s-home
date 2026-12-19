@@ -6,7 +6,7 @@ import (
 
 func NewLokiChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 	namespace := "loki"
-	repositoryName := "grafana"
+	repositoryName := "grafana-community"
 	chartName := "loki"
 	releaseName := "loki"
 
