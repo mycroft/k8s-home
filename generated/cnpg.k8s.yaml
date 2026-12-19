@@ -65,15 +65,6 @@ spec:
         disablePassword: false
         ensure: present
         login: true
-        name: wallabag
-        passwordSecret:
-          name: postgres-wallabag
-        superuser: false
-      - createdb: false
-        createrole: false
-        disablePassword: false
-        ensure: present
-        login: true
         name: privatebin
         passwordSecret:
           name: postgres-privatebin
@@ -467,99 +458,6 @@ spec:
   selector:
     secret:
       name: postgres-vikunja
-  updatePolicy: Replace
----
-apiVersion: generators.external-secrets.io/v1alpha1
-kind: Password
-metadata:
-  name: postgres-wallabag
-  namespace: cnpg
-spec:
-  allowRepeat: true
-  digits: 6
-  length: 32
-  noUpper: false
-  symbols: 0
----
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: postgres-wallabag
-  namespace: cnpg
-spec:
-  dataFrom:
-    - sourceRef:
-        generatorRef:
-          apiVersion: generators.external-secrets.io/v1alpha1
-          kind: Password
-          name: postgres-wallabag
-  refreshInterval: "0"
-  target:
-    creationPolicy: Owner
-    deletionPolicy: Retain
-    immutable: false
-    name: postgres-wallabag
-    template:
-      data:
-        dbname: wallabag
-        host: postgres-rw.cnpg
-        password: "{{ .password }}"
-        url: postgres://wallabag:{{ .password }}@postgres-rw.cnpg/wallabag
-        username: wallabag
-      engineVersion: v2
-      type: kubernetes.io/basic-auth
----
-apiVersion: postgresql.cnpg.io/v1
-kind: Database
-metadata:
-  name: postgres-wallabag
-  namespace: cnpg
-spec:
-  cluster:
-    name: postgres
-  name: wallabag
-  owner: wallabag
----
-apiVersion: external-secrets.io/v1alpha1
-kind: PushSecret
-metadata:
-  name: postgres-wallabag
-  namespace: cnpg
-spec:
-  data:
-    - match:
-        remoteRef:
-          property: username
-          remoteKey: namespaces/wallabag/postgresql-cnpg
-        secretKey: username
-    - match:
-        remoteRef:
-          property: password
-          remoteKey: namespaces/wallabag/postgresql-cnpg
-        secretKey: password
-    - match:
-        remoteRef:
-          property: host
-          remoteKey: namespaces/wallabag/postgresql-cnpg
-        secretKey: host
-    - match:
-        remoteRef:
-          property: dbname
-          remoteKey: namespaces/wallabag/postgresql-cnpg
-        secretKey: dbname
-    - match:
-        remoteRef:
-          property: url
-          remoteKey: namespaces/wallabag/postgresql-cnpg
-        secretKey: url
-  deletionPolicy: None
-  refreshInterval: 1h
-  secretStoreRefs:
-    - kind: SecretStore
-      name: secretstore-vault
-  selector:
-    secret:
-      name: postgres-wallabag
   updatePolicy: Replace
 ---
 apiVersion: generators.external-secrets.io/v1alpha1

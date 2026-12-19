@@ -36,7 +36,7 @@ data:
         data:
           config.yaml: |
             # This CM is not used at all. It is only be maintained to force deployment restart after configuration change.
-            version: "f65c1848b5f4ddaaf8f20693b840e56a2196fc1bb286b20bea3d74d22906229a"
+            version: "5eba748a4c8cd071d1d8ab7500e1c605adf8d9f7e1d9ccc3956d0a9d625764ef"
 
     config:
       settings:
@@ -149,9 +149,6 @@ data:
           - Freshrss:
               href: https://freshrss.services.mkz.me/
               description: RSS reader
-          - Wallabag:
-              href: https://wallabag.services.mkz.me/
-              description: Saved web pages to read
           - Bookstack:
               href: https://bookstack.services.mkz.me/
               description: Bookstack instance
