@@ -81,6 +81,11 @@ data:
       defaultDataPath: /data/k3s-longhorn-storage/
       backupTarget: s3://k8s-backup@us-east-1/
       backupTargetCredentialSecret: nas0-minio
+      # Live-upgrade volume engines to the new default engine image after a
+      # Longhorn upgrade, a few at a time per node. At "0" (the default) they stay
+      # on the previous engine until upgraded by hand, keeping that engine image
+      # deployed.
+      concurrentAutomaticEngineUpgradePerNodeLimit: 3
 
     persistence:
       defaultClass: false
