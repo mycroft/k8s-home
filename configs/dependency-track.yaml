@@ -1,0 +1,50 @@
+# https://github.com/DependencyTrack/helm-charts/blob/main/charts/dependency-track/values.yaml
+# Secrets are synced from Vault by charts/security/dependency-track.go.
+
+database:
+  # The dependency_track database on the CNPG cluster
+  # (charts/storage/cnpg-cluster.go).
+  jdbcUrl: "jdbc:postgresql://postgres-rw.cnpg:5432/dependency_track?reWriteBatchedInserts=true"
+  existingSecret:
+    name: postgresql
+    usernameKey: username
+    passwordKey: password
+
+secretManagement:
+  provider: database
+  database:
+    kek:
+      mode: config
+      existingSecret:
+        name: dependency-track
+        key: kek
+
+# BOMs and vulnerability feed mirrors. A single api-server replica, so a
+# ReadWriteOnce volume is enough.
+fileStorage:
+  provider: local
+  local:
+    size: 16Gi
+    storageClassName: longhorn-crypto-global
+
+apiServer:
+  topology: monolith
+  serviceMonitor:
+    enabled: true
+    # Prometheus selects ServiceMonitors from every namespace.
+    namespace: dependency-track
+
+# Serves the frontend on / and the api-server on /api from the same host, so
+# frontend.apiBaseUrl stays empty.
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hostname: dependency-track.services.mkz.me
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/redirect-entry-point: https
+    traefik.ingress.kubernetes.io/redirect-permanent: "true"
+  tls:
+    - secretName: dependency-track-tls
+      hosts:
+        - dependency-track.services.mkz.me

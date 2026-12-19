@@ -5,6 +5,7 @@ helmcharts:
   calibre-web/calibre-web: 24.2.1
   cnpg/cloudnative-pg: 0.30.0
   controlplaneio-fluxcd/flux-operator-mcp: 0.65.0
+  dependency-track/dependency-track: 2.12.0
   dex/dex: 0.26.0
   external-secrets/external-secrets: 3.0.0
   falcosecurity/falco: 9.2.2
