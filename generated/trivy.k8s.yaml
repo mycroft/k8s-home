@@ -37,12 +37,16 @@ data:
       infraAssessmentScannerEnabled: false
       clusterComplianceEnabled: false
       exposedSecretScannerEnabled: false
+      # SBOM reports were the largest objects in etcd (~105 MiB for ~450 reports)
+      # and the apiserver caches them all. Nothing reads them: Dependency-Track
+      # gets its SBOMs from k8s-home-sbom (syft). Vulnerability scans still run.
+      sbomGenerationEnabled: false
 
     # The operator reads its trivy-operator ConfigMap (where trivyOperator.*
     # lands) only at startup, and the chart only rolls the pod when the separate
     # trivy-operator-config changes. Roll it on any edit to this file.
     podAnnotations:
-      values-hash: "d64a811fbcdaf4f6668d95c59dd134a11addee227f9851ff94d812ef006c3760"
+      values-hash: "369250d79b62c11af8a38fa13229f7dcd9be6e2e2919c8dcfde337e5d1e80cca"
 
     trivyOperator:
       # Velero creates a maintenance Job per backup repository, ~114 a day, each
