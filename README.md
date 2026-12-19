@@ -109,7 +109,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 | Path                    | Description                                                                                                                       |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `charts/homelab.go`     | The list of deployed charts; commenting an entry out disables an app                                                              |
-| `charts/apps/`          | User-facing app charts (wallabag, freshrss, vaultwarden, etc.)                                                                    |
+| `charts/apps/`          | User-facing app charts (freshrss, vaultwarden, etc.)                                                                              |
 | `charts/infra/`         | Infrastructure charts (Flux CD, Traefik, Tailscale, Velero, Temporal, etc.)                                                       |
 | `charts/observability/` | Monitoring charts (Prometheus, Grafana, Loki, Tempo, etc.)                                                                        |
 | `charts/security/`      | Security charts (Vault, cert-manager, Dex, Authentik, Falco, etc.)                                                                |
@@ -187,7 +187,6 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [SearXNG](https://docs.searxng.org/) — metasearch engine, tailnet-only
 - [Vaultwarden](https://github.com/dani-garcia/vaultwarden) — Bitwarden-compatible password manager, moving to tailnet-only access
 - [Vikunja](https://vikunja.io/) — task management
-- [Wallabag](https://www.wallabag.it/) — read-it-later list
 - [Yopass](https://yopass.se/) — secure secret sharing
 - [Zipline](https://github.com/diced/zipline) — file sharing service
 

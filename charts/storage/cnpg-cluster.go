@@ -15,7 +15,6 @@ var databases = []kubehelpers.CNPGDatabase{
 	{Name: "zipline", VaultEntry: "postgresql-cnpg"},
 	{Name: "memos", VaultEntry: "postgres-cnpg"},
 	{Name: "vikunja", VaultEntry: "postgresql-cnpg"},
-	{Name: "wallabag", VaultEntry: "postgresql-cnpg"},
 	{Name: "privatebin", VaultEntry: "postgres-cnpg"},
 	{Name: "grafana", Namespace: "monitoring", VaultEntry: "grafana-postgres-cnpg"},
 	{Name: "dex", Namespace: "dex-idp", VaultEntry: "postgresql-cnpg"},
