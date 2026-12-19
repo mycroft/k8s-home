@@ -72,6 +72,7 @@ images:
   ghcr.io/karakeep-app/karakeep-chrome: 154.0.8037.57-r1
   ghcr.io/open-webui/open-webui: 0.14.3
   ghcr.io/thomiceli/opengist: 1.16.0
+  goharbor/trivy-adapter-photon: v2.16.0
   jhaals/yopass: 17.1.0
   linuxserver/bookstack: v25.12.8-ls249
   linuxserver/heimdall: v2.5.7-ls238
@@ -108,6 +109,8 @@ patterns:
     ghcr.io/gethomepage/homepage: "^v[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
     # also publishes 2026.10, beta, 2026.11.0b0, 2026.11.0.dev…
     ghcr.io/home-assistant/home-assistant: "^[0-9]{4}\\.[0-9]+\\.[0-9]+$"
+    # tags follow Harbor releases; also publishes -dev, -rcN, -amd64/-arm64, dev
+    goharbor/trivy-adapter-photon: "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
     linuxserver/bookstack: "^v.+"
     linuxserver/heimdall: "^v.+"
     memcached: "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
