@@ -36,7 +36,7 @@ data:
         data:
           config.yaml: |
             # This CM is not used at all. It is only be maintained to force deployment restart after configuration change.
-            version: "51249d0e5e021090d481c13f21b5cd17415870ebc41c1dde686deae3decd41cd"
+            version: "f65c1848b5f4ddaaf8f20693b840e56a2196fc1bb286b20bea3d74d22906229a"
 
     config:
       settings:
@@ -122,6 +122,9 @@ data:
           - Vault:
               href: https://vault.services.mkz.me/
               description: Vault server for managing secrets
+          - Dependency-Track:
+              href: https://dependency-track.services.mkz.me/
+              description: SBOM analysis and vulnerability tracking
 
         - Web Services:
           - Gitea:
