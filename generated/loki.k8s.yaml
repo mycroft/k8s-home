@@ -3,45 +3,6 @@ kind: Namespace
 metadata:
   name: loki
 ---
-apiVersion: external-secrets.io/v1
-kind: SecretStore
-metadata:
-  name: secretstore-vault
-  namespace: loki
-spec:
-  provider:
-    vault:
-      auth:
-        kubernetes:
-          mountPath: kubernetes
-          role: external-secrets
-      path: secret
-      server: http://vault.vault:8200
-      version: v2
----
-apiVersion: external-secrets.io/v1
-kind: ExternalSecret
-metadata:
-  name: loki-es-minio-c8c26923
-  namespace: loki
-spec:
-  dataFrom:
-    - extract:
-        conversionStrategy: Default
-        key: secret/namespaces/loki/minio
-  refreshInterval: 15m
-  secretStoreRef:
-    kind: SecretStore
-    name: secretstore-vault
-  target:
-    creationPolicy: Owner
-    deletionPolicy: Delete
-    immutable: false
-    name: minio
-    template:
-      engineVersion: v2
-      type: Opaque
----
 apiVersion: v1
 kind: ConfigMap
 metadata:
