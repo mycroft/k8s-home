@@ -686,7 +686,7 @@ spec:
         kind: HelmRepository
         name: prometheus-community
         namespace: flux-system
-      version: 96.9.0
+      version: 96.9.1
   install:
     createNamespace: false
     skipCRDs: false
