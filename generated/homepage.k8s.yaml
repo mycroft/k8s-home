@@ -36,7 +36,7 @@ data:
         data:
           config.yaml: |
             # This CM is not used at all. It is only be maintained to force deployment restart after configuration change.
-            version: "5eba748a4c8cd071d1d8ab7500e1c605adf8d9f7e1d9ccc3956d0a9d625764ef"
+            version: "e9e3c9b401b69986acfd81d1a74e650c5af61ad3cc298deff42daae32467cfe9"
 
     config:
       settings:
@@ -155,9 +155,6 @@ data:
           - Linkding:
               href: https://links.services.mkz.me/
               description: Bookmarks
-          - IT-Tools:
-              href: https://it-tools.services.mkz.me/
-              description: IT-Tools server for managing IT infrastructure
           - Send:
               href: https://send.services.mkz.me/
               description: Send server for sending files
