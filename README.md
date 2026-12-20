@@ -171,7 +171,6 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [FreshRSS](https://freshrss.org/) — RSS aggregator
 - [Home Assistant](https://www.home-assistant.io/) — home automation, tailnet-only, on the host network for device discovery
 - [Homepage](https://github.com/gethomepage/homepage) — dashboard
-- [IT-Tools](https://it-tools.tech/) — handy tools for engineers
 - [Karakeep](https://karakeep.app/) (formerly Hoarder) — bookmark manager with AI tagging
 - [Linkding](https://github.com/sissbruecker/linkding) — bookmark manager
 - [LiteLLM](https://docs.litellm.ai/) — OpenAI-compatible proxy in front of llama-server on moonstone and OpenAI
