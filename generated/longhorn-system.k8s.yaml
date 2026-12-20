@@ -219,8 +219,8 @@ spec:
     - kind: Rule
       match: Host(`longhorn.services.mkz.me`)
       middlewares:
-        - name: traefik-forward-auth
-          namespace: traefik-forward-auth
+        - name: ak-outpost-outpost-for-homelab-services
+          namespace: authentik
       services:
         - kind: Service
           name: longhorn-frontend

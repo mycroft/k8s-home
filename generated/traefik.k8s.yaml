@@ -31,7 +31,7 @@ spec:
     - kind: Rule
       match: Host(`traefik.services.mkz.me`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))
       middlewares:
-        - name: traefik-forward-auth-traefik-forward-auth@kubernetescrd
+        - name: authentik-ak-outpost-outpost-for-homelab-services@kubernetescrd
       services:
         - kind: TraefikService
           name: api@internal
