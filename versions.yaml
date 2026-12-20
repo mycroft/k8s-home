@@ -91,7 +91,7 @@ images:
   redis: 8.12.2
   searxng/searxng: 2026.12.6-fb4f59582
   sissbruecker/linkding: 1.47.0
-  vaultwarden/server: 1.37.5
+  vaultwarden/server: 1.38.0
   velero/velero-plugin-for-aws: v1.15.0
   vikunja/vikunja: 2.9.1
 patterns:
