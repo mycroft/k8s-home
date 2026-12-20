@@ -126,7 +126,7 @@ spec:
               value: vaultwarden@mkz.me
             - name: SIGNUPS_ALLOWED
               value: "false"
-          image: vaultwarden/server:1.37.5
+          image: vaultwarden/server:1.38.0
           name: vaultwarden
           volumeMounts:
             - mountPath: /data
