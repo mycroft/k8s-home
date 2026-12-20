@@ -282,6 +282,9 @@ data:
       # Change jobs, as on testaroo; they keep the default 100 turns.
       changes = true
       pool = "rust"
+      # Approves a pull request without findings, and requests changes on a
+      # major one. Not merged on approval: a person still merges.
+      max_verdict = "approve"
 
       [[repos]]
       forge = "github"
