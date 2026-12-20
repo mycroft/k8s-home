@@ -197,8 +197,8 @@ func NewLonghornChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 							// 	Namespace: jsii.String(namespace),
 							// },
 							{
-								Name:      jsii.String("traefik-forward-auth"),
-								Namespace: jsii.String("traefik-forward-auth"),
+								Name:      jsii.String("ak-outpost-outpost-for-homelab-services"),
+								Namespace: jsii.String("authentik"),
 							},
 						},
 						Services: &[]*traefikio.IngressRouteSpecRoutesServices{

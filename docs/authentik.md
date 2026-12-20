@@ -8,6 +8,35 @@ Authentik is not using default PostgreSQL user but the admin's as it must create
 
 There is a default outpost and middleware for it created in this repository.
 
+### Domain-level forward auth (`*.services.mkz.me`)
+
+Admin UIs without their own login (Traefik dashboard, Longhorn, Prometheus, Alertmanager, karma,
+Temporal) share one domain-level forward-auth provider, which replaced `traefik-forward-auth` (#2133).
+It is configured by hand in Authentik:
+
+- Provider: "Forward auth for services.mkz.me", proxy provider, mode **Forward auth (domain level)**,
+  authentication URL `https://auth.services.mkz.me`, cookie domain `services.mkz.me`
+- Application: "Homelab services", bound to the admin group. Without a binding, every Authentik user
+  gets in
+- Outpost: "Outpost for Homelab Services", type Proxy, Local Kubernetes integration
+
+The outpost's Kubernetes integration creates, in the `authentik` namespace, the
+`ak-outpost-outpost-for-homelab-services` Deployment, Service and Traefik Middleware, plus an
+Ingress sending `auth.services.mkz.me/outpost.goauthentik.io` to that outpost. The login callback
+goes through that Ingress, so do not delete it. The outpost name sets all of these object names, so
+renaming the outpost renames the middleware the charts reference.
+
+To protect another `*.services.mkz.me` host, add the middleware to its ingress:
+
+```yaml
+traefik.ingress.kubernetes.io/router.middlewares: authentik-ak-outpost-outpost-for-homelab-services@kubernetescrd
+```
+
+or, in an `IngressRoute`, `{name: ak-outpost-outpost-for-homelab-services, namespace: authentik}`
+(see `charts/storage/longhorn.go`).
+
+If Authentik is down, these UIs are unreachable: use `kubectl port-forward` to reach them.
+
 ### Complete app setup:
 
 Setting up Authentik:

@@ -66,7 +66,7 @@ prometheus:
       cert-manager.io/cluster-issuer: letsencrypt-prod
       traefik.ingress.kubernetes.io/redirect-entry-point: https
       traefik.ingress.kubernetes.io/redirect-permanent: "true"
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-forward-auth-traefik-forward-auth@kubernetescrd
+      traefik.ingress.kubernetes.io/router.middlewares: authentik-ak-outpost-outpost-for-homelab-services@kubernetescrd
 
 alertmanager:
   alertmanagerSpec:
@@ -120,7 +120,7 @@ alertmanager:
       cert-manager.io/cluster-issuer: letsencrypt-prod
       traefik.ingress.kubernetes.io/redirect-entry-point: https
       traefik.ingress.kubernetes.io/redirect-permanent: "true"
-      traefik.ingress.kubernetes.io/router.middlewares: traefik-forward-auth-traefik-forward-auth@kubernetescrd
+      traefik.ingress.kubernetes.io/router.middlewares: authentik-ak-outpost-outpost-for-homelab-services@kubernetescrd
 
 grafana:
   ingress:

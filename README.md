@@ -133,8 +133,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [cert-manager](https://cert-manager.io/) — Let's Encrypt certificates for ingresses
 - [Vault](https://www.vaultproject.io/) & [External Secrets Operator](https://external-secrets.io/latest/) — secrets management; [sealed-secrets](https://github.com/bitnami-labs/sealed-secrets) only for secrets needed before Vault is available
 - [dex-idp](https://dexidp.io/) — OIDC provider backed by the personal [Gitea](https://about.gitea.com/) instance
-- [authentik](https://goauthentik.io/) — SSO for apps, and proxy outposts for admin UIs (see [docs/authentik.md](docs/authentik.md))
-- [traefik-forward-auth](https://github.com/thomseddon/traefik-forward-auth) — OIDC forward authentication for admin UIs without their own login
+- [authentik](https://goauthentik.io/) — SSO for apps, and forward authentication (proxy outposts) for admin UIs without their own login (see [docs/authentik.md](docs/authentik.md))
 - [Trivy operator](https://github.com/aquasecurity/trivy-operator) — vulnerability reports, browsed through [trivy-operator-dashboard](https://github.com/raoulx24/trivy-operator-dashboard); [harbor-scanner-trivy](https://github.com/goharbor/harbor-scanner-trivy) is the Trivy scanner of the Harbor image registry
 
 ### Storage
@@ -230,7 +229,7 @@ See [docs/adding-new-app.md](docs/adding-new-app.md) for worked examples. In sho
 ## Security
 
 - **Secrets** live in Vault at `secret/namespaces/<namespace>/<name>` and reach the cluster as Kubernetes `Secret`s through External Secrets. `sealed-secrets` only bootstraps what is needed before Vault is available.
-- **Access**: apps with OIDC support log in through authentik or dex. Admin UIs without their own login sit behind `traefik-forward-auth` or an authentik proxy outpost. A few services are served on the tailnet, some of them only there; Vaultwarden's public ingress goes once every client has moved there (see [docs/tailscale.md](docs/tailscale.md#vaultwarden-migration)).
+- **Access**: apps with OIDC support log in through authentik or dex. Admin UIs without their own login sit behind an authentik proxy outpost: the domain-level `outpost-for-homelab-services` for most of them, or one per app. A few services are served on the tailnet, some of them only there; Vaultwarden's public ingress goes once every client has moved there (see [docs/tailscale.md](docs/tailscale.md#vaultwarden-migration)).
 - **Policies**: `conftest` rejects, among others, unpinned or `latest` images, root or privileged containers, ingresses without TLS from `letsencrypt-prod` or outside the fleet domains, `NodePort` and `LoadBalancer` services, unencrypted storage classes, and inline secrets. Legitimate exceptions are listed, each with a reason, in `policies/exemptions.yaml`.
 - **Runtime**: the Trivy operator reports vulnerabilities in running images.
 
@@ -280,7 +279,7 @@ See the [Traefik Helm chart values](https://github.com/traefik/traefik-helm-char
 
 ### Traefik Dashboard
 
-The dashboard is at `https://traefik.services.mkz.me/dashboard/`, behind `traefik-forward-auth`. Its `IngressRoute` and certificate are defined in `charts/infra/traefik.go`.
+The dashboard is at `https://traefik.services.mkz.me/dashboard/`, behind authentik forward auth (`outpost-for-homelab-services`). Its `IngressRoute` and certificate are defined in `charts/infra/traefik.go`.
 
 ### Vault and External-Secrets
 

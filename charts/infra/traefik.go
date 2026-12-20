@@ -73,7 +73,7 @@ func NewTraefikChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 						},
 						Middlewares: &[]*traefikio.IngressRouteSpecRoutesMiddlewares{
 							{
-								Name: jsii.String("traefik-forward-auth-traefik-forward-auth@kubernetescrd"),
+								Name: jsii.String("authentik-ak-outpost-outpost-for-homelab-services@kubernetescrd"),
 							},
 						},
 					},

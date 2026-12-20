@@ -131,7 +131,7 @@ func NewCapacitorChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 	annotations := map[string]string{
 		"traefik.ingress.kubernetes.io/redirect-entry-point": "https",
 		"traefik.ingress.kubernetes.io/redirect-permanent":   "true",
-		"traefik.ingress.kubernetes.io/router.middlewares":   "traefik-forward-auth-traefik-forward-auth@kubernetescrd",
+		"traefik.ingress.kubernetes.io/router.middlewares":   "authentik-ak-outpost-outpost-for-homelab-services@kubernetescrd",
 	}
 
 	podPort := 9000.

@@ -21,7 +21,6 @@ func HomelabBuildApp(ctx context.Context, versionsFile string) *kubehelpers.Buil
 		charts_security.NewVaultChart,
 		charts_security.NewExternalSecretsChart,
 		charts_security.NewDexIdpChart,
-		charts_security.NewTraefikForwardAuth,
 		charts_security.NewAuthentikChart,
 		charts_security.NewHarborScannerTrivy,
 		charts_security.NewTrivyChart,
