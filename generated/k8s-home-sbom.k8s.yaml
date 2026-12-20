@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: k8s-home-sbom
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: secretstore-vault
+  namespace: k8s-home-sbom
+spec:
+  provider:
+    vault:
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: external-secrets
+      path: secret
+      server: http://vault.vault:8200
+      version: v2
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: k8s-home-sbom-es-dependency-track-api-key-c84dd8ae
+  namespace: k8s-home-sbom
+spec:
+  dataFrom:
+    - extract:
+        conversionStrategy: Default
+        key: secret/namespaces/k8s-home-sbom/dependency-track-api-key
+  refreshInterval: 15m
+  secretStoreRef:
+    kind: SecretStore
+    name: secretstore-vault
+  target:
+    creationPolicy: Owner
+    deletionPolicy: Delete
+    immutable: false
+    name: dependency-track-api-key
+    template:
+      engineVersion: v2
+      type: Opaque
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    reconcile.fluxcd.io/watch: Enabled
+  name: k8s-home-sbom-helm-val-k8s-home-sbom-c82e3044
+  namespace: k8s-home-sbom
+data:
+  values.yaml: |
+    # https://git.mkz.me/mycroft/k8s-home-sbom/src/branch/main/charts/k8s-home-sbom/values.yaml
+    # The API key secret, dependency-track-api-key (key api-key), is synced from
+    # Vault by charts/security/k8s-home-sbom.go: the chart's defaults match it.
+
+    schedule: "0 4 * * *"
+    timeZone: Europe/Paris
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: k8s-home-sbom
+  namespace: k8s-home-sbom
+spec:
+  chart:
+    spec:
+      chart: k8s-home-sbom
+      sourceRef:
+        kind: HelmRepository
+        name: homelab-oci
+        namespace: flux-system
+      version: 0.1.0
+  install:
+    createNamespace: false
+    skipCRDs: false
+  interval: 10m0s
+  timeout: 5m0s
+  values: {}
+  valuesFrom:
+    - kind: ConfigMap
+      name: k8s-home-sbom-helm-val-k8s-home-sbom-c82e3044
+      valuesKey: values.yaml
