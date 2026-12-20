@@ -27,6 +27,7 @@ func HomelabBuildApp(ctx context.Context, versionsFile string) *kubehelpers.Buil
 		charts_security.NewTrivyChart,
 		charts_security.NewTrivyOperatorDashboardChart,
 		charts_security.NewDependencyTrackChart,
+		charts_security.NewK8sHomeSBOMChart,
 		// charts_security.NewFalcoChart,
 		// charts_security.NewKyvernoChart
 

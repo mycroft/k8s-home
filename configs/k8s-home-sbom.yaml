@@ -1,0 +1,6 @@
+# https://git.mkz.me/mycroft/k8s-home-sbom/src/branch/main/charts/k8s-home-sbom/values.yaml
+# The API key secret, dependency-track-api-key (key api-key), is synced from
+# Vault by charts/security/k8s-home-sbom.go: the chart's defaults match it.
+
+schedule: "0 4 * * *"
+timeZone: Europe/Paris
