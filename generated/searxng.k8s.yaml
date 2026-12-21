@@ -54,6 +54,19 @@ data:
       formats:
         - html
         - json
+
+    # Upstream's default web engines are duckduckgo and google cse. From this IP,
+    # google cse is suspended for too many requests and duckduckgo often answers
+    # with a CAPTCHA, which left searches empty. Brave, Bing and Yahoo answer.
+    engines:
+      - name: brave
+        disabled: false
+      - name: bing
+        disabled: false
+      - name: yahoo
+        disabled: false
+      - name: google cse
+        disabled: true
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -67,7 +80,7 @@ spec:
   template:
     metadata:
       annotations:
-        configMapHash: 8eb51f06ebd523850c19f78dd7564844ef7e1521127b00d39c1f58e6b0a352b2
+        configMapHash: 52af5e4fdf856baa85e0f67e46587389bf09b99d28651e563a671a58931c981f
       labels:
         app.kubernetes.io/name: searxng
     spec:
