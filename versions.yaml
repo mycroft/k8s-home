@@ -55,7 +55,7 @@ images:
   docker.l5d.io/buoyantio/emojivoto-emoji-svc: v12
   docker.l5d.io/buoyantio/emojivoto-web: v12
   docker.l5d.io/buoyantio/emojivoto-voting-svc: v12
-  outlinewiki/outline: 1.13.0
+  outlinewiki/outline: 1.14.0
   excalidraw/excalidraw: latest
   freshrss/freshrss: 1.31.0
   ghcr.io/atuinsh/atuin: 18.29.0
