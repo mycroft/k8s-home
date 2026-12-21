@@ -80,7 +80,7 @@ spec:
                 secretKeyRef:
                   key: password
                   name: secret-key
-          image: searxng/searxng:2026.12.18-f1f69fe65
+          image: searxng/searxng:2026.12.20-a2522c85b
           name: searxng
           volumeMounts:
             - mountPath: /etc/searxng
