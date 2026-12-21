@@ -11,3 +11,16 @@ search:
   formats:
     - html
     - json
+
+# Upstream's default web engines are duckduckgo and google cse. From this IP,
+# google cse is suspended for too many requests and duckduckgo often answers
+# with a CAPTCHA, which left searches empty. Brave, Bing and Yahoo answer.
+engines:
+  - name: brave
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: google cse
+    disabled: true
