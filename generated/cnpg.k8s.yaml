@@ -177,6 +177,15 @@ spec:
         passwordSecret:
           name: postgres-dependency-track
         superuser: false
+      - createdb: false
+        createrole: false
+        disablePassword: false
+        ensure: present
+        login: true
+        name: memory_mcp
+        passwordSecret:
+          name: postgres-memory-mcp
+        superuser: false
   storage:
     size: 64Gi
     storageClass: longhorn-crypto-global
@@ -1677,6 +1686,102 @@ spec:
   selector:
     secret:
       name: postgres-dependency-track
+  updatePolicy: Replace
+---
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: postgres-memory-mcp
+  namespace: cnpg
+spec:
+  allowRepeat: true
+  digits: 6
+  length: 32
+  noUpper: false
+  symbols: 0
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: postgres-memory-mcp
+  namespace: cnpg
+spec:
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Password
+          name: postgres-memory-mcp
+  refreshInterval: "0"
+  target:
+    creationPolicy: Owner
+    deletionPolicy: Retain
+    immutable: false
+    name: postgres-memory-mcp
+    template:
+      data:
+        dbname: memory_mcp
+        host: postgres-rw.cnpg
+        password: "{{ .password }}"
+        url: postgres://memory_mcp:{{ .password }}@postgres-rw.cnpg/memory_mcp
+        username: memory_mcp
+      engineVersion: v2
+      type: kubernetes.io/basic-auth
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: postgres-memory-mcp
+  namespace: cnpg
+spec:
+  cluster:
+    name: postgres
+  extensions:
+    - ensure: present
+      name: pg_trgm
+  name: memory_mcp
+  owner: memory_mcp
+---
+apiVersion: external-secrets.io/v1alpha1
+kind: PushSecret
+metadata:
+  name: postgres-memory-mcp
+  namespace: cnpg
+spec:
+  data:
+    - match:
+        remoteRef:
+          property: username
+          remoteKey: namespaces/memory-mcp/postgresql
+        secretKey: username
+    - match:
+        remoteRef:
+          property: password
+          remoteKey: namespaces/memory-mcp/postgresql
+        secretKey: password
+    - match:
+        remoteRef:
+          property: host
+          remoteKey: namespaces/memory-mcp/postgresql
+        secretKey: host
+    - match:
+        remoteRef:
+          property: dbname
+          remoteKey: namespaces/memory-mcp/postgresql
+        secretKey: dbname
+    - match:
+        remoteRef:
+          property: url
+          remoteKey: namespaces/memory-mcp/postgresql
+        secretKey: url
+  deletionPolicy: None
+  refreshInterval: 1h
+  secretStoreRefs:
+    - kind: SecretStore
+      name: secretstore-vault
+  selector:
+    secret:
+      name: postgres-memory-mcp
   updatePolicy: Replace
 ---
 apiVersion: v1
