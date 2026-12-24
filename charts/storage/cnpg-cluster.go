@@ -28,6 +28,7 @@ var databases = []kubehelpers.CNPGDatabase{
 	{Name: "atuin"},
 	{Name: "ai_nexus", Namespace: "ai-nexus"},
 	{Name: "dependency_track", Namespace: "dependency-track"},
+	{Name: "memory_mcp", Namespace: "memory-mcp", Extensions: []string{"pg_trgm"}},
 }
 
 func NewCNPGCluster(builder *kubehelpers.Builder) *kubehelpers.Chart {

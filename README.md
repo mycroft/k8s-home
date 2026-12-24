@@ -147,7 +147,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 
 - [Flux CD](https://fluxcd.io/) — GitOps reconciliation (see [docs/flux.md](docs/flux.md)), with [fluxcd-ui](https://git.mkz.me/mycroft/fluxcd-ui) as its web UI
 - [Traefik](https://traefik.io/) — the ingress controller bundled with k3s; this repository manages its dashboard route
-- [Tailscale operator](https://tailscale.com/docs/kubernetes-operator) — serves Vault, Vaultwarden, Atuin, Atuin AI, LiteLLM, Home Assistant and SearXNG at `https://<name>.merino-tiaki.ts.net` on the tailnet, the last two only there (see [docs/tailscale.md](docs/tailscale.md))
+- [Tailscale operator](https://tailscale.com/docs/kubernetes-operator) — serves Vault, Vaultwarden, Atuin, Atuin AI, LiteLLM, Home Assistant, SearXNG and memory-mcp at `https://<name>.merino-tiaki.ts.net` on the tailnet, the last three only there (see [docs/tailscale.md](docs/tailscale.md))
 - [Velero](https://velero.io/) — cluster backup and restore
 - [Temporal](https://temporal.io/) — durable workflow engine (see [docs/temporal.md](docs/temporal.md))
 
@@ -174,6 +174,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [Karakeep](https://karakeep.app/) (formerly Hoarder) — bookmark manager with AI tagging
 - [Linkding](https://github.com/sissbruecker/linkding) — bookmark manager
 - [LiteLLM](https://docs.litellm.ai/) — OpenAI-compatible proxy in front of llama-server on moonstone and OpenAI
+- [memory-mcp](https://git.mkz.me/mycroft/memory-mcp) — long-term memory shared by AI agents over MCP, tailnet-only
 - [Memos](https://www.usememos.com/) — note taking
 - [MicroBin](https://microbin.eu/) — lightweight pastebin
 - [Open WebUI](https://openwebui.com/) — AI chat interface

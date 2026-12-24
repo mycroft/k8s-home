@@ -88,6 +88,7 @@ func HomelabBuildApp(ctx context.Context, versionsFile string) *kubehelpers.Buil
 		charts_apps.NewLinkdingChart,
 		charts_apps.NewLiteLLMChart,
 		charts_apps.NewMCPGrafanaChart,
+		charts_apps.NewMemoryMCPChart,
 		charts_apps.NewMemosChart,
 		charts_apps.NewMicrobinChart,
 		charts_apps.NewOpengistChart,
