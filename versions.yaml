@@ -10,7 +10,7 @@ helmcharts:
   external-secrets/external-secrets: 3.0.0
   falcosecurity/falco: 9.2.2
   garage/garage: 2.6.0
-  grafana-community/grafana-mcp: 0.47.0
+  grafana-community/grafana-mcp: 0.47.2
   grafana-community/loki: 22.6.1
   grafana-community/tempo: 3.2.2
   grafana/alloy: 1.17.0
