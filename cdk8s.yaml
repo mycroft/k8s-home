@@ -9,7 +9,7 @@ imports:
   - https://raw.githubusercontent.com/fluxcd/helm-controller/refs/tags/v1.5.5/config/crd/bases/helm.toolkit.fluxcd.io_helmreleases.yaml
   - https://raw.githubusercontent.com/cert-manager/cert-manager/refs/tags/v1.20.2/deploy/crds/cert-manager.io_clusterissuers.yaml
   - certificates:=https://raw.githubusercontent.com/cert-manager/cert-manager/refs/tags/v1.20.2/deploy/crds/cert-manager.io_certificates.yaml
-  - https://raw.githubusercontent.com/bitnami-labs/sealed-secrets/v0.20.2/helm/sealed-secrets/crds/bitnami.com_sealedsecrets.yaml
+  - https://raw.githubusercontent.com/bitnami-labs/sealed-secrets/v0.41.2/helm/sealed-secrets/crds/bitnami.com_sealedsecrets.yaml
   - secretstore:=crds/external-secrets-v3.0.0-secretstore.yaml
   - externalsecrets:=https://raw.githubusercontent.com/external-secrets/external-secrets/v3.0.0/config/crds/bases/external-secrets.io_externalsecrets.yaml
   - pushsecret:=https://raw.githubusercontent.com/external-secrets/external-secrets/v3.0.0/config/crds/bases/external-secrets.io_pushsecrets.yaml

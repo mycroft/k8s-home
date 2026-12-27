@@ -70,9 +70,9 @@ func NewLonghornChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 			},
 			Spec: &bitnamicom.SealedSecretSpec{
 				Template: &bitnamicom.SealedSecretSpecTemplate{
-					Metadata: map[string]string{
-						"name":      "longhorn-crypto",
-						"namespace": namespace,
+					Metadata: &bitnamicom.SealedSecretSpecTemplateMetadata{
+						Name:      jsii.String("longhorn-crypto"),
+						Namespace: jsii.String(namespace),
 					},
 				},
 				EncryptedData: &map[string]*string{
