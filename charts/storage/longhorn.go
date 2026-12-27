@@ -24,18 +24,18 @@ const (
 	cryptoPBKDFValue      = "AgDKQtI+u+mVmrhK6vZi8PLd/g0hwu6n6132NRDN0pjf1TIjonIxvY7w/VDcYGdkz/a7FGQrs9sc8gNN59gJrEAuXNiYU1fxICdcrrvZIqrNvJKgOnWNbBxTe7vV2E7goYc238YHdJudIYHeas+9KB5AGHj5YyRfrjE8jMMG03PNykhIaG8ZE/x9lxs694gQNHSCmaquvRkDjtVbRQ5J08nAiUobLkNHprR+Qzz5lifPw6SpY3pUvljFxYmmpOL18t9F981bBC9T7B1Xt4+YL4oBCq8u7gWeWuPzEr1sCgrte9lBNmprEf+Wady+nV3wC+YQtAi3gjcWC1ygTlnrBU3rtosf6frouQbJ7Y7cIdKDpv1iQIFS2YTPJaUixCsNhxmhi6IrMrczwDOBunGA9ZIuj9oL2g0ObhRePixqNGtOvDvQeZ/BvoH35GjQNnSVhUiyKqdlQ0JgD7iFonTIa3IS9sTd26WS+ah31Aq66hXIC05QbPMpaOMEjx9nktMblKDF1hNC97d46vEShai5Qlbg1BAORZ2Otzb4wpFsKmP+ZlPtWiKSn1ypTnQmIgvnrM9/SkrhJkxt+SD6UpSe+19CbgzonC+CaU2fylOzk3Qr3bvY6Gc6ALaYvxI5QhlaNuVsrWW6IbTGIMH2ckkb3vBZ9kM03b1/UD/uMcHIw8K5G/KyLbDLX580Au8kmk7/IVyDUdPWpeKy"
 )
 
-func CreateRecurringJob(chart constructs.Construct, namespace string, task longhornio.RecurringJobV1Beta2SpecTask, cron, job string, retain, concurrency int) longhornio.RecurringJobV1Beta2 {
+func CreateRecurringJob(chart constructs.Construct, namespace string, task longhornio.RecurringJobSpecTask, cron, job string, retain, concurrency int) longhornio.RecurringJob {
 	name := "longhorn-" + job
 
-	return longhornio.NewRecurringJobV1Beta2(
+	return longhornio.NewRecurringJob(
 		chart,
 		jsii.String(name),
-		&longhornio.RecurringJobV1Beta2Props{
+		&longhornio.RecurringJobProps{
 			Metadata: &cdk8s.ApiObjectMetadata{
 				Namespace: jsii.String(namespace),
 				Name:      jsii.String(name),
 			},
-			Spec: &longhornio.RecurringJobV1Beta2Spec{
+			Spec: &longhornio.RecurringJobSpec{
 				Cron: jsii.String(cron),
 				Groups: &[]*string{
 					jsii.String("default"),
@@ -218,9 +218,9 @@ func NewLonghornChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 	)
 
 	// We keep 4 last backups, only running 1 backup at a time. Backups are daily.
-	CreateRecurringJob(chart.Cdk8sChart, namespace, longhornio.RecurringJobV1Beta2SpecTask_BACKUP, "30 3 * * *", "daily-backup", 4, 1)
+	CreateRecurringJob(chart.Cdk8sChart, namespace, longhornio.RecurringJobSpecTask_BACKUP, "30 3 * * *", "daily-backup", 4, 1)
 	// We keep 8 last snapshots, running 3 snapshots at a time, 4 times a day.
-	CreateRecurringJob(chart.Cdk8sChart, namespace, longhornio.RecurringJobV1Beta2SpecTask_SNAPSHOT, "15 1,7,13,19 * * *", "snapshot", 8, 3)
+	CreateRecurringJob(chart.Cdk8sChart, namespace, longhornio.RecurringJobSpecTask_SNAPSHOT, "15 1,7,13,19 * * *", "snapshot", 8, 3)
 
 	// Since chart 1.12.1, the longhorn-manager network policy is gated on
 	// networkPolicies.restrictInternalTraffic (default true) instead of
