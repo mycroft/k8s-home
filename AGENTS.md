@@ -222,6 +222,7 @@ See `docs/adding-new-app.md` for worked examples (stateless app, env vars + Vaul
 - Use `mise run check-versions` (or `mise run check-versions --filter <substring>`) to find outdated versions
 - Open the PR with `./k8s-home create-prs` (see the command table above; `--dry-run` first)
 - Never update to release candidates, alpha, or beta versions
+- When upgrading a component, check that the CRD versions declared in `cdk8s.yaml` still match the versions of the components actually installed on the cluster; bump the imports there if they have drifted
 - `excalidraw/excalidraw` image uses `latest` tag — `check-versions` cannot see it; restart the pod to update
 - Temporal has a bespoke upgrade path: `contrib/upgrade-temporal.sh` and `docs/temporal.md`
 - `check-versions` has known blind spots — see the versions.yaml section above; some containers require manual review
