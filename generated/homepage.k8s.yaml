@@ -36,7 +36,7 @@ data:
         data:
           config.yaml: |
             # This CM is not used at all. It is only be maintained to force deployment restart after configuration change.
-            version: "e9e3c9b401b69986acfd81d1a74e650c5af61ad3cc298deff42daae32467cfe9"
+            version: "3ec4a6fee41eb9cfe42ee43756a9987158b885ba0ad9c47c6d0eec87f717cf4c"
 
     config:
       settings:
@@ -119,9 +119,6 @@ data:
           - Longhorn:
               href: https://longhorn.services.mkz.me/
               description: Longhorn server for managing persistent storage
-          - Vault:
-              href: https://vault.services.mkz.me/
-              description: Vault server for managing secrets
           - Dependency-Track:
               href: https://dependency-track.services.mkz.me/
               description: SBOM analysis and vulnerability tracking

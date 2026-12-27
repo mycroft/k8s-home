@@ -76,22 +76,7 @@ data:
           }
 
       ingress:
-        enabled: true
-        annotations:
-          cert-manager.io/cluster-issuer: letsencrypt-prod
-          traefik.ingress.kubernetes.io/redirect-entry-point: https
-          traefik.ingress.kubernetes.io/redirect-permanent: "true"
-
-        hosts:
-          - host: vault.services.mkz.me
-            paths: []
-
-        ingressClassName: traefik
-
-        tls:
-          - secretName: vault-tls
-            hosts:
-              - vault.services.mkz.me
+        enabled: false
 
     injector:
       logLevel: "debug"
