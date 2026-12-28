@@ -163,3 +163,19 @@ spec:
         job: everyday-pihole
       targets:
         - everyday.lan.mkz.me:9617
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  labels:
+    release: prometheus
+  name: custom-monitoring-glandu-c8b01f3e
+  namespace: monitoring
+spec:
+  metricsPath: /metrics
+  scheme: http
+  staticConfigs:
+    - labels:
+        job: glandu
+      targets:
+        - 100.107.114.99:9469
