@@ -75,5 +75,14 @@ func NewCustomMonitoring(builder *kubehelpers.Builder) *kubehelpers.Chart {
 		Target:    "everyday.lan.mkz.me:9617",
 	})
 
+	// Scrape glandu, the IRC bot on maki, over the tailnet: it listens on loopback only and
+	// `tailscale serve` forwards the port to it. The target is maki's tailnet IP because the
+	// cluster DNS does not resolve *.ts.net names.
+	kubehelpers.CreateScrapeConfig(chart, kubehelpers.ScrapeTarget{
+		Name:      "glandu",
+		Namespace: namespace,
+		Target:    "100.107.114.99:9469",
+	})
+
 	return chart
 }
