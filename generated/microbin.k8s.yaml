@@ -99,7 +99,7 @@ spec:
                 secretKeyRef:
                   key: password
                   name: admin
-          image: danielszabo99/microbin:2.1.4
+          image: danielszabo99/microbin:2.2.0
           name: microbin
           volumeMounts:
             - mountPath: /app/microbin_data
