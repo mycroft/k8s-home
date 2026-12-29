@@ -60,6 +60,8 @@ func NewMicrobinChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 		AppPort:   appPort,
 		Labels:    labels,
 		Env:       env,
+		// The image runs as uid 65532 since 2.2.0; the volume was written by root.
+		FsGroup: 65532,
 		Storages: []kubehelpers.StatefulSetVolume{
 			{
 				Name:        "micro-bin",
