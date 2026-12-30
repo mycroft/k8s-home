@@ -112,7 +112,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 | `charts/apps/`          | User-facing app charts (freshrss, vaultwarden, etc.)                                                                              |
 | `charts/infra/`         | Infrastructure charts (Flux CD, Traefik, Tailscale, Velero, Temporal, etc.)                                                       |
 | `charts/observability/` | Monitoring charts (Prometheus, Grafana, Loki, Tempo, etc.)                                                                        |
-| `charts/security/`      | Security charts (Vault, cert-manager, Dex, Authentik, Falco, etc.)                                                                |
+| `charts/security/`      | Security charts (Vault, cert-manager, Dex, Authentik, Trivy, etc.)                                                                |
 | `charts/storage/`       | Storage charts (Longhorn, CloudNativePG, NATS, Garage, etc.)                                                                      |
 | `internal/kubehelpers/` | Shared builder library for HelmRelease, Ingress, StatefulSet, etc.                                                                |
 | `internal/gitea/`       | Gitea API client for PR automation                                                                                                |
@@ -135,6 +135,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [dex-idp](https://dexidp.io/) — OIDC provider backed by the personal [Gitea](https://about.gitea.com/) instance
 - [authentik](https://goauthentik.io/) — SSO for apps, and forward authentication (proxy outposts) for admin UIs without their own login (see [docs/authentik.md](docs/authentik.md))
 - [Trivy operator](https://github.com/aquasecurity/trivy-operator) — vulnerability reports, browsed through [trivy-operator-dashboard](https://github.com/raoulx24/trivy-operator-dashboard); [harbor-scanner-trivy](https://github.com/goharbor/harbor-scanner-trivy) is the Trivy scanner of the Harbor image registry
+- [Dependency-Track](https://dependencytrack.org/) — tracks known vulnerabilities in the components listed by SBOMs; [k8s-home-sbom](https://git.mkz.me/mycroft/k8s-home-sbom) uploads those of the running images daily
 
 ### Storage
 
@@ -182,6 +183,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [Outline](https://www.getoutline.com/) — team knowledge base
 - [Paperless-ngx](https://docs.paperless-ngx.com/) — document management
 - [PrivateBin](https://privatebin.info/) — secure pastebin
+- [rss-to-bluesky](https://github.com/mycroft/rss-to-bluesky) — posts the newest lobste.rs stories to Bluesky
 - [Send](https://gitlab.com/timvisee/send) — simple, private file sharing
 - [SearXNG](https://docs.searxng.org/) — metasearch engine, tailnet-only
 - [Vaultwarden](https://github.com/dani-garcia/vaultwarden) — Bitwarden-compatible password manager, moving to tailnet-only access
@@ -192,6 +194,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 ### Agents
 
 - [agent-nexus](https://git.mkz.me/mycroft/agent-nexus) — LLM agent that reviews pull requests
+- [ai-nexus](https://git.mkz.me/mycroft/ai-nexus) — reviews pull requests with skill-based LLM passes, and opens some from issues on request
 - [Zulip](https://zulip.com/) — team chat used to talk to agent-nexus
 - [reviews](https://git.mkz.me/mycroft/reviews) — dashboard of the GitHub pull requests waiting for review
 - Read-only MCP servers agent-nexus inspects the cluster through: [flux-operator-mcp](https://github.com/controlplaneio-fluxcd/flux-operator), [kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server) and [mcp-grafana](https://github.com/grafana/mcp-grafana)
@@ -207,7 +210,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 
 ### Disabled
 
-Defined in `charts/` but commented out in `charts/homelab.go`: Falco, Kyverno, MinIO, ScyllaDB, MariaDB, OpenSearch, Capacitor, Linkerd, Jaeger, BookStack, Emojivoto, Redmine, Snippet Box, Wiki.js and Heimdall.
+Defined in `charts/` but commented out in `charts/homelab.go`: Falco, Kyverno, OpenSearch, Capacitor, Linkerd, Jaeger, BookStack, Emojivoto, Redmine, Snippet Box, Wiki.js and Heimdall.
 
 ## Adding an App
 
@@ -231,7 +234,7 @@ See [docs/adding-new-app.md](docs/adding-new-app.md) for worked examples. In sho
 - **Secrets** live in Vault at `secret/namespaces/<namespace>/<name>` and reach the cluster as Kubernetes `Secret`s through External Secrets. `sealed-secrets` only bootstraps what is needed before Vault is available.
 - **Access**: apps with OIDC support log in through authentik or dex. Admin UIs without their own login sit behind an authentik proxy outpost: the domain-level `outpost-for-homelab-services` for most of them, or one per app. A few services are served on the tailnet, some of them only there; Vaultwarden's public ingress goes once every client has moved there (see [docs/tailscale.md](docs/tailscale.md#vaultwarden-migration)).
 - **Policies**: `conftest` rejects, among others, unpinned or `latest` images, root or privileged containers, ingresses without TLS from `letsencrypt-prod` or outside the fleet domains, `NodePort` and `LoadBalancer` services, unencrypted storage classes, and inline secrets. Legitimate exceptions are listed, each with a reason, in `policies/exemptions.yaml`.
-- **Runtime**: the Trivy operator reports vulnerabilities in running images.
+- **Runtime**: the Trivy operator reports vulnerabilities in running images, and Dependency-Track tracks those of the components in their SBOMs.
 
 ## Services
 
