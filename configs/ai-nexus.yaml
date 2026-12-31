@@ -217,6 +217,22 @@ config: |
   agentic = true
   web_tools = true
 
+  # Disposable VMs for AI agents, Go and Nix. Its skills are in its
+  # .ai-nexus/skills/. The protection of its main branch refuses to merge
+  # what ai-nexus requests changes on. `approve` is needed for that too: on
+  # Gitea, only an approval replaces an earlier request for changes.
+  # Never set auto_merge or changes: the account only reads this repository,
+  # as whoever pushes to it runs commands on moonstone (docs/design.md there).
+  # check-repo therefore reports its rights as failed.
+  [[repos]]
+  forge = "home"
+  name = "mycroft/devvm"
+  engine = "claude-code"
+  claude_max_turns = 30
+  ignore = ["go.sum", "flake.lock"]
+  max_verdict = "approve"
+  request_changes_at = "major"
+
   # This repository. Its skills are in .ai-nexus/skills/: `manifests` for
   # the Go charts and Helm values, `versions` for versions.yaml, which no CI
   # job checks. Pull requests touching neither are skipped without a comment.
