@@ -32,18 +32,16 @@ extraEnv:
         key: url
 
 # Runners run the review passes of repositories with engine = "claude-code"
-# in Claude Code (ADR-0016). Their requests to Anthropic go through the
-# server, which holds the credential ([claude_code] below); the runners'
-# own, from Vault's secret/namespaces/ai-nexus/ai-nexus-runner, is no longer
-# used. They share the subscription's usage limits with interactive use.
+# in Claude Code (ADR-0016). They hold no credential: their requests to
+# Anthropic go through the server, which adds its own ([claude_code] below).
+# They share the subscription's usage limits with interactive use.
 runners:
   enabled: true
   replicas: 2
-  existingSecret: ai-nexus-runner
   passTimeoutSecs: 900
   # Runner pools (ADR-0021 of ai-nexus) run the change jobs of repositories
   # naming them with `pool`, with the pool's toolchain; the review runners
-  # above never get them. They share the runners' Claude credential.
+  # above never get them.
   pools:
     - name: rust
       replicas: 1

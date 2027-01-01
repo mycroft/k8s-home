@@ -20,8 +20,8 @@ import (
 // Its runners (ADR-0016 in ai-nexus) run the review passes of repositories
 // with engine = "claude-code" in Claude Code. Their requests to Anthropic go
 // through the server (ADR-0022), which adds CLAUDE_CODE_OAUTH_TOKEN, made
-// with `claude setup-token`, from its own Vault entry above. The runners'
-// copy, in Vault at secret/namespaces/ai-nexus/ai-nexus-runner, is unused.
+// with `claude setup-token`, from its own Vault entry above. The runners
+// hold no credential.
 //
 // The tools service (ADR-0017) serves the web tools to the runners, for
 // passes holding a grant the server signs with AI_NEXUS_GRANT_KEY (an
@@ -52,7 +52,6 @@ func NewAINexusChart(builder *kubehelpers.Builder) *kubehelpers.Chart {
 
 	kubehelpers.CreateSecretStore(chart.Cdk8sChart, namespace)
 	kubehelpers.CreateExternalSecret(chart.Cdk8sChart, namespace, "ai-nexus")
-	kubehelpers.CreateExternalSecret(chart.Cdk8sChart, namespace, "ai-nexus-runner")
 	kubehelpers.CreateExternalSecret(chart.Cdk8sChart, namespace, "ai-nexus-tools")
 	// The ai_nexus database on the CNPG cluster (charts/storage/cnpg-cluster.go),
 	// pushed to secret/namespaces/ai-nexus/postgresql; the server reads its url.
