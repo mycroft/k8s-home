@@ -102,7 +102,7 @@ const (
 
 // newAINexusNetworkPolicy admits only Traefik, where the ingresses' path and
 // authentik middleware apply, and Prometheus, which scrapes /metrics from the
-// same port; and the runners, on the runner API's port only.
+// same port; and the runners and sandboxes, on the runner API's port only.
 func newAINexusNetworkPolicy(chart *kubehelpers.Chart, namespace, releaseName string) {
 	port := float64(8080)
 	runnerPort := float64(aiNexusRunnerPort)
@@ -148,6 +148,7 @@ func newAINexusNetworkPolicy(chart *kubehelpers.Chart, namespace, releaseName st
 					{
 						From: &[]*k8s.NetworkPolicyPeer{
 							{PodSelector: aiNexusRunnerSelector(releaseName)},
+							aiNexusSandboxPeer(),
 						},
 						Ports: &[]*k8s.NetworkPolicyPort{
 							{Port: k8s.IntOrString_FromNumber(&runnerPort), Protocol: jsii.String("TCP")},
@@ -178,15 +179,6 @@ func aiNexusRunnerSelector(releaseName string) *k8s.LabelSelector {
 // services, the LAN or the tailnet. NetworkPolicies cannot filter by host
 // name, so a pool's sessions reach any public address (ADR-0021).
 func newAINexusRunnerNetworkPolicy(chart *kubehelpers.Chart, namespace, releaseName string) {
-	runnerPort := float64(aiNexusRunnerPort)
-	toolsPort := float64(aiNexusToolsPort)
-	dnsPort := float64(53)
-	httpPort := float64(80)
-	httpsPort := float64(443)
-	tcp := func(port *float64) *k8s.NetworkPolicyPort {
-		return &k8s.NetworkPolicyPort{Port: k8s.IntOrString_FromNumber(port), Protocol: jsii.String("TCP")}
-	}
-
 	k8s.NewKubeNetworkPolicy(
 		chart.Cdk8sChart,
 		jsii.String("ai-nexus-runner"),
@@ -201,57 +193,72 @@ func newAINexusRunnerNetworkPolicy(chart *kubehelpers.Chart, namespace, releaseN
 					jsii.String("Ingress"),
 					jsii.String("Egress"),
 				},
-				Egress: &[]*k8s.NetworkPolicyEgressRule{
-					{
-						To: &[]*k8s.NetworkPolicyPeer{
-							{PodSelector: &k8s.LabelSelector{
-								MatchLabels: &map[string]*string{
-									"app.kubernetes.io/name":     jsii.String("ai-nexus"),
-									"app.kubernetes.io/instance": jsii.String(releaseName),
-								},
-							}},
-						},
-						Ports: &[]*k8s.NetworkPolicyPort{tcp(&runnerPort)},
-					},
-					{
-						To:    &[]*k8s.NetworkPolicyPeer{{PodSelector: aiNexusToolsSelector(releaseName)}},
-						Ports: &[]*k8s.NetworkPolicyPort{tcp(&toolsPort)},
-					},
-					{
-						To: &[]*k8s.NetworkPolicyPeer{
-							{
-								NamespaceSelector: &k8s.LabelSelector{
-									MatchLabels: &map[string]*string{"kubernetes.io/metadata.name": jsii.String("kube-system")},
-								},
-								PodSelector: &k8s.LabelSelector{
-									MatchLabels: &map[string]*string{"k8s-app": jsii.String("kube-dns")},
-								},
-							},
-						},
-						Ports: &[]*k8s.NetworkPolicyPort{
-							{Port: k8s.IntOrString_FromNumber(&dnsPort), Protocol: jsii.String("UDP")},
-							tcp(&dnsPort),
-						},
-					},
-					{
-						To: &[]*k8s.NetworkPolicyPeer{
-							{IpBlock: &k8s.IpBlock{
-								Cidr: jsii.String("0.0.0.0/0"),
-								Except: &[]*string{
-									jsii.String("10.0.0.0/8"),
-									jsii.String("172.16.0.0/12"),
-									jsii.String("192.168.0.0/16"),
-									jsii.String("100.64.0.0/10"),
-									jsii.String("169.254.0.0/16"),
-								},
-							}},
-						},
-						Ports: &[]*k8s.NetworkPolicyPort{tcp(&httpPort), tcp(&httpsPort)},
-					},
-				},
+				Egress: aiNexusRunnerEgress(releaseName, nil),
 			},
 		},
 	)
+}
+
+// aiNexusRunnerEgress is what runners and sandboxes reach. server selects
+// ai-nexus's namespace from another one; nil is the policy's own.
+func aiNexusRunnerEgress(releaseName string, server *k8s.LabelSelector) *[]*k8s.NetworkPolicyEgressRule {
+	runnerPort := float64(aiNexusRunnerPort)
+	toolsPort := float64(aiNexusToolsPort)
+	dnsPort := float64(53)
+	httpPort := float64(80)
+	httpsPort := float64(443)
+	tcp := func(port *float64) *k8s.NetworkPolicyPort {
+		return &k8s.NetworkPolicyPort{Port: k8s.IntOrString_FromNumber(port), Protocol: jsii.String("TCP")}
+	}
+
+	return &[]*k8s.NetworkPolicyEgressRule{
+		{
+			To: &[]*k8s.NetworkPolicyPeer{
+				{NamespaceSelector: server, PodSelector: &k8s.LabelSelector{
+					MatchLabels: &map[string]*string{
+						"app.kubernetes.io/name":     jsii.String("ai-nexus"),
+						"app.kubernetes.io/instance": jsii.String(releaseName),
+					},
+				}},
+			},
+			Ports: &[]*k8s.NetworkPolicyPort{tcp(&runnerPort)},
+		},
+		{
+			To:    &[]*k8s.NetworkPolicyPeer{{NamespaceSelector: server, PodSelector: aiNexusToolsSelector(releaseName)}},
+			Ports: &[]*k8s.NetworkPolicyPort{tcp(&toolsPort)},
+		},
+		{
+			To: &[]*k8s.NetworkPolicyPeer{
+				{
+					NamespaceSelector: &k8s.LabelSelector{
+						MatchLabels: &map[string]*string{"kubernetes.io/metadata.name": jsii.String("kube-system")},
+					},
+					PodSelector: &k8s.LabelSelector{
+						MatchLabels: &map[string]*string{"k8s-app": jsii.String("kube-dns")},
+					},
+				},
+			},
+			Ports: &[]*k8s.NetworkPolicyPort{
+				{Port: k8s.IntOrString_FromNumber(&dnsPort), Protocol: jsii.String("UDP")},
+				tcp(&dnsPort),
+			},
+		},
+		{
+			To: &[]*k8s.NetworkPolicyPeer{
+				{IpBlock: &k8s.IpBlock{
+					Cidr: jsii.String("0.0.0.0/0"),
+					Except: &[]*string{
+						jsii.String("10.0.0.0/8"),
+						jsii.String("172.16.0.0/12"),
+						jsii.String("192.168.0.0/16"),
+						jsii.String("100.64.0.0/10"),
+						jsii.String("169.254.0.0/16"),
+					},
+				}},
+			},
+			Ports: &[]*k8s.NetworkPolicyPort{tcp(&httpPort), tcp(&httpsPort)},
+		},
+	}
 }
 
 func aiNexusToolsSelector(releaseName string) *k8s.LabelSelector {
@@ -263,9 +270,9 @@ func aiNexusToolsSelector(releaseName string) *k8s.LabelSelector {
 	}
 }
 
-// newAINexusToolsNetworkPolicy admits only the runners, on the tools port,
-// and lets the tools service out only to the cluster's DNS and public
-// addresses: the forge (git.mkz.me resolves to one) and the chart
+// newAINexusToolsNetworkPolicy admits only the runners and sandboxes, on the
+// tools port, and lets the tools service out only to the cluster's DNS and
+// public addresses: the forge (git.mkz.me resolves to one) and the chart
 // repositories, registries and pages the web tools read.
 func newAINexusToolsNetworkPolicy(chart *kubehelpers.Chart, namespace, releaseName string) {
 	toolsPort := float64(aiNexusToolsPort)
@@ -292,7 +299,10 @@ func newAINexusToolsNetworkPolicy(chart *kubehelpers.Chart, namespace, releaseNa
 				},
 				Ingress: &[]*k8s.NetworkPolicyIngressRule{
 					{
-						From:  &[]*k8s.NetworkPolicyPeer{{PodSelector: aiNexusRunnerSelector(releaseName)}},
+						From: &[]*k8s.NetworkPolicyPeer{
+							{PodSelector: aiNexusRunnerSelector(releaseName)},
+							aiNexusSandboxPeer(),
+						},
 						Ports: &[]*k8s.NetworkPolicyPort{tcp(&toolsPort)},
 					},
 				},
