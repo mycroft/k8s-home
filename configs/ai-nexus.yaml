@@ -69,8 +69,8 @@ sandboxes:
   enabled: true
   # Declared in charts/apps/ai-nexus-sandboxes.go.
   namespace: ai-nexus-sandboxes
-  # Or gvisor; both from charts/infra/sandbox-runtimes.go.
-  runtimeClassName: kata
+  # Or kata; both from charts/infra/sandbox-runtimes.go.
+  runtimeClassName: gvisor
   maxRunning: 1
   pools:
     - name: rust
