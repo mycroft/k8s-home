@@ -55,6 +55,7 @@ func HomelabBuildApp(ctx context.Context, versionsFile string) *kubehelpers.Buil
 		charts_infra.NewTemporalChart,
 		charts_infra.NewTraefikChart,
 		charts_infra.NewTailscaleChart,
+		charts_infra.NewSandboxRuntimesChart,
 
 		// observability
 		charts_observability.NewGrafanaHelmRepositoryChart,

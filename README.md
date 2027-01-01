@@ -151,6 +151,7 @@ The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still wor
 - [Tailscale operator](https://tailscale.com/docs/kubernetes-operator) — serves Vault, Vaultwarden, Atuin, Atuin AI, LiteLLM, Home Assistant, SearXNG and memory-mcp at `https://<name>.merino-tiaki.ts.net` on the tailnet, the last three only there (see [docs/tailscale.md](docs/tailscale.md))
 - [Velero](https://velero.io/) — cluster backup and restore
 - [Temporal](https://temporal.io/) — durable workflow engine (see [docs/temporal.md](docs/temporal.md))
+- [gVisor](https://gvisor.dev/) and [Kata Containers](https://katacontainers.io/) — RuntimeClasses for sandboxed pods; the runtimes are installed on the nodes by hand
 
 ### Observability
 
