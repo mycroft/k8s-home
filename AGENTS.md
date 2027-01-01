@@ -224,7 +224,7 @@ See `docs/adding-new-app.md` for worked examples (stateless app, env vars + Vaul
 - Never update to release candidates, alpha, or beta versions
 - When upgrading a component, check that the CRD versions declared in `cdk8s.yaml` still match the versions of the components actually installed on the cluster; bump the imports there if they have drifted
 - `excalidraw/excalidraw` image uses `latest` tag — `check-versions` cannot see it; restart the pod to update
-- Temporal has a bespoke upgrade path: `contrib/upgrade-temporal.sh` and `docs/temporal.md`
+- Temporal migrates its own database schema in a Helm pre-upgrade hook (`manageSchema: true`); if that hook fails, see `docs/temporal.md`
 - `check-versions` has known blind spots — see the versions.yaml section above; some containers require manual review
 
 ## CI/CD

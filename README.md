@@ -76,7 +76,7 @@ Never update to release candidates, alpha, or beta versions. Some images are not
 
 - `excalidraw/excalidraw` only publishes `latest`: restart the pod to update it, and check the latest pushed image on [Docker Hub](https://hub.docker.com/r/excalidraw/excalidraw/tags).
 - `ghcr.io/karakeep-app/karakeep-chrome` uses a non-semver tag (`154.0.8037.57-r1`): bump it by hand.
-- Temporal has its own upgrade path: see [docs/temporal.md](docs/temporal.md).
+- Temporal migrates its database schema during the Helm upgrade: see [docs/temporal.md](docs/temporal.md).
 
 The older `contrib/create-pr.sh` (`-f <filter>`, `-m 'chart;old;new'`) still works, but discards uncommitted edits to `versions.yaml`, force-pushes, and with `-M` merges straight to `main`.
 
