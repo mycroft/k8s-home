@@ -154,9 +154,10 @@ data:
             key: url
 
     # Runners run the review passes of repositories with engine = "claude-code"
-    # in Claude Code (ADR-0016), with CLAUDE_CODE_OAUTH_TOKEN from Vault's
-    # secret/namespaces/ai-nexus/ai-nexus-runner (see charts/apps/ai-nexus.go).
-    # They share the subscription's usage limits with interactive use.
+    # in Claude Code (ADR-0016). Their requests to Anthropic go through the
+    # server, which holds the credential ([claude_code] below); the runners'
+    # own, from Vault's secret/namespaces/ai-nexus/ai-nexus-runner, is no longer
+    # used. They share the subscription's usage limits with interactive use.
     runners:
       enabled: true
       replicas: 2
@@ -240,6 +241,11 @@ data:
     # config.toml without [server]; see config.example.toml in the ai-nexus
     # repository.
     config: |
+      # Claude Code's requests, on the runners, go through the server under the
+      # pass's token (ADR-0022). Made with `claude setup-token`.
+      [claude_code]
+      oauth_token = "${CLAUDE_CODE_OAUTH_TOKEN}"
+
       # llama-server, behind the nginx at llm-api.iop.cx under /llama.cpp/.
       [llm.providers.llama]
       kind = "openai"
