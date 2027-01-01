@@ -435,7 +435,7 @@ spec:
         kind: HelmRepository
         name: homelab-oci
         namespace: flux-system
-      version: 0.1.36
+      version: 0.1.37
   install:
     createNamespace: false
     skipCRDs: false
