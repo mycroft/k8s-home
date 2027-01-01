@@ -247,6 +247,12 @@ See `docs/adding-new-app.md` for worked examples (stateless app, env vars + Vaul
   re-lock mise against it (see Commands).
 - Env vars needed for PR operations: `GITEA_TOKEN` (primary) or `GITHUB_TOKEN` (fallback)
 
+## Working on changes
+
+- Do all changes in a git worktree at `~/dev/worktrees/k8s-home/<branch-name>` — never edit the main checkout directly. The `wt` CLI manages worktrees (see the worktrunk skill).
+- Once a PR is merged, delete both the branch and its worktree.
+- When a change is complete and verified, create the PR on Gitea directly (push the branch and open the PR). Do not ask the user whether a PR should be created.
+
 ## Conventions
 
 - **Each chart = one Kubernetes namespace.** Namespace name equals chart/release name.
