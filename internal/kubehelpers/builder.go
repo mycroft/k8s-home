@@ -15,6 +15,7 @@ type Builder struct {
 	Versions         Versions
 	DockerImages     []string
 	HelmRepositories map[string]string
+	HelmCharts       []HelmChartVersion
 }
 
 type Chart struct {

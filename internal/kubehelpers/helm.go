@@ -30,8 +30,6 @@ type TemplateValues struct {
 	CustomValues interface{}
 }
 
-var helmChartVersions = []HelmChartVersion{}
-
 // CreateHelmRepository creates a HelmRepository into the flux-system namespace
 // similar to:
 // - helm repo add jetstack https://charts.jetstack.io
@@ -188,7 +186,7 @@ func internalCreateHelmRelease(
 		panic(fmt.Sprintf("Could not find version for HelmRelease %s/%s", repoName, chartName))
 	}
 
-	helmChartVersions = append(helmChartVersions, HelmChartVersion{
+	chart.Builder.HelmCharts = append(chart.Builder.HelmCharts, HelmChartVersion{
 		RepositoryName: repoName,
 		ChartName:      chartName,
 		Version:        cachedVersion,

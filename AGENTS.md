@@ -120,7 +120,7 @@ Two objects carry all state:
 This is the key non-obvious design. Version checking has no separate manifest of what's deployed; it *builds the entire app* purely to populate registries:
 
 - `builder.RegisterContainerImage("org/app")` appends to `builder.DockerImages` and returns `org/app:<version from versions.yaml>`.
-- `chart.CreateHelmRelease(...)` appends to `helmChartVersions`, a **package-level global** in `internal/kubehelpers/helm.go`.
+- `chart.CreateHelmRelease(...)` appends to `builder.HelmCharts`.
 - `chart.CreateHelmRepository(name, url)` records the URL in `builder.HelmRepositories`, which is what resolves a repo name to its `index.yaml` later.
 
 Consequences worth knowing before touching version logic:
@@ -128,7 +128,6 @@ Consequences worth knowing before touching version logic:
 - `check-versions` and `create-prs` both call `HomelabBuildApp` first for this reason alone — the build is not incidental.
 - **A chart commented out in `charts/homelab.go` is invisible to version checking.** Disabled apps silently stop being tracked.
 - An image referenced as a hardcoded string instead of via `RegisterContainerImage` is never checked.
-- The global means version state does not reset between builds in one process.
 
 ### Failure model: panic at synth time
 

@@ -93,7 +93,7 @@ func (builder *Builder) GetHelmUpdates(debug bool, filter string) (map[string]st
 
 	var checks []releaseCheck
 
-	for _, helmRelease := range helmChartVersions {
+	for _, helmRelease := range builder.HelmCharts {
 		if _, ok := builder.HelmRepositories[helmRelease.RepositoryName]; !ok {
 			panic("Unknown repo " + helmRelease.RepositoryName)
 		}
