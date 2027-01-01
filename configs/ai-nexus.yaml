@@ -147,6 +147,9 @@ config: |
   # of ai-nexus); ai-nexus-coder is a collaborator with write access.
   changes = true
   pool = "rust"
+  # Changes are made by pi on the local model, reached through the server
+  # with the pass's token (ADR-0022 of ai-nexus), not by Claude Code.
+  change_engine = "pi"
 
   # Reviewed in Claude Code on the runners: large pull requests included,
   # every built-in tool on (Bash and WebFetch too).
