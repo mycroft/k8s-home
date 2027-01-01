@@ -62,6 +62,33 @@ runners:
         limits:
           memory: 8Gi
 
+# Sandboxes (ADR-0022 of ai-nexus): a change pass in pi on one of these pools
+# runs in a Job of its own instead of on the pool's runners, with no
+# credential but its pass token. Only git.mkz.me's testaroo uses pi.
+sandboxes:
+  enabled: true
+  # Declared in charts/apps/ai-nexus-sandboxes.go.
+  namespace: ai-nexus-sandboxes
+  # Or gvisor; both from charts/infra/sandbox-runtimes.go.
+  runtimeClassName: kata
+  maxRunning: 1
+  pools:
+    - name: rust
+      # No tag, as for the runner pool: it follows the chart's appVersion.
+      image:
+        repository: registry.mkz.me/mycroft/ai-nexus-runner-rust
+      # jobTimeoutSecs stays 10 minutes above it, the time to start.
+      passTimeoutSecs: 2700
+      tmpSizeLimit: 20Gi
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+        # Kata sizes the VM from these.
+        limits:
+          cpu: "4"
+          memory: 8Gi
+
 # The tools service (ADR-0017): the web tools of the passes on the runners.
 # From Vault's secret/namespaces/ai-nexus/ai-nexus-tools, it reads
 # git.mkz.me with GITEA_TOKEN, a token that can only read, and GitHub as the
