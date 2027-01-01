@@ -16,7 +16,7 @@ helmcharts:
   grafana/alloy: 1.17.0
   hashicorp/vault: 0.35.0
   homelab-oci/agent-nexus: 0.1.11
-  homelab-oci/ai-nexus: 0.1.36
+  homelab-oci/ai-nexus: 0.1.37
   homelab-oci/fluxcd-ui: 0.5.0
   homelab-oci/k8s-home-sbom: 0.1.0
   homelab-oci/memory-mcp: 0.1.0
