@@ -88,6 +88,8 @@ data:
     server:
       config:
         persistence:
+          # manageSchema: migrations run in a pre-upgrade hook, before the server pods roll.
+          # See docs/temporal.md.
           datastores:
             default:
               driver: "sql"
@@ -101,7 +103,7 @@ data:
                 maxConnLifetime: "1h"
                 existingSecret: postgresql-cnpg
                 createDatabase: false
-                manageSchema: false
+                manageSchema: true
             visibility:
               driver: "sql"
               sql:
@@ -114,7 +116,7 @@ data:
                 maxConnLifetime: "1h"
                 existingSecret: postgresql-visibility-cnpg
                 createDatabase: false
-                manageSchema: false
+                manageSchema: true
 
     shims:
       dockerize: false # Disable if using Temporal 1.30+
