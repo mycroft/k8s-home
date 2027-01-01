@@ -142,7 +142,7 @@ data:
     # Sandboxes (ADR-0022 of ai-nexus): each change pass of a repository naming
     # one of these pools with `pool` runs in a Job of its own, with the pool's
     # toolchain and no credential but its pass token. git.mkz.me's testaroo and
-    # ai-nexus use pi, GitHub's testaroo Claude Code.
+    # ai-nexus use pi, this repository and GitHub's testaroo Claude Code.
     sandboxes:
       enabled: true
       # Declared in charts/apps/ai-nexus-sandboxes.go.
@@ -165,6 +165,19 @@ data:
               cpu: 500m
               memory: 1Gi
             # Kata sizes the VM from these.
+            limits:
+              cpu: "4"
+              memory: 8Gi
+        # This repository's tools: Go, cdk8s, golangci-lint, conftest and mise.
+        - name: cdk8s
+          image:
+            repository: registry.mkz.me/mycroft/ai-nexus-runner-cdk8s
+          passTimeoutSecs: 2700
+          tmpSizeLimit: 20Gi
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
             limits:
               cpu: "4"
               memory: 8Gi
@@ -374,6 +387,11 @@ data:
       max_verdict = "approve"
       request_changes_at = "major"
       auto_merge = "rebase"
+      # `/nexus fix` on an issue: Claude Code makes the change in a sandbox and
+      # ai-nexus-coder opens the pull request. auto_merge leaves those alone: a
+      # person merges them, and so deploys them.
+      changes = true
+      pool = "cdk8s"
 
     # No volume since the move to PostgreSQL: the chart keeps the ai-nexus-data
     # claim, which holds the last SQLite database, ai-nexus.db.
@@ -398,7 +416,7 @@ spec:
         kind: HelmRepository
         name: homelab-oci
         namespace: flux-system
-      version: 0.1.39
+      version: 0.1.40
   install:
     createNamespace: false
     skipCRDs: false
