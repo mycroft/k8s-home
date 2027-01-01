@@ -138,31 +138,11 @@ data:
       enabled: true
       replicas: 2
       passTimeoutSecs: 900
-      # Runner pools (ADR-0021 of ai-nexus) run the change jobs of repositories
-      # naming them with `pool`, with the pool's toolchain; the review runners
-      # above never get them.
-      pools:
-        - name: rust
-          replicas: 1
-          # No tag: it follows the chart's appVersion, as the review runners'
-          # image does, so the pool moves with homelab-oci/ai-nexus in
-          # versions.yaml and needs no entry of its own.
-          image:
-            repository: registry.mkz.me/mycroft/ai-nexus-runner-rust
-          # Change jobs run up to 45 minutes; jobTimeoutSecs stays above.
-          passTimeoutSecs: 2700
-          # The pass's repository, CARGO_HOME and target/ live in /tmp.
-          tmpSizeLimit: 20Gi
-          resources:
-            requests:
-              cpu: 500m
-              memory: 1Gi
-            limits:
-              memory: 8Gi
 
-    # Sandboxes (ADR-0022 of ai-nexus): a change pass in pi on one of these pools
-    # runs in a Job of its own instead of on the pool's runners, with no
-    # credential but its pass token. git.mkz.me's testaroo and ai-nexus use pi.
+    # Sandboxes (ADR-0022 of ai-nexus): each change pass of a repository naming
+    # one of these pools with `pool` runs in a Job of its own, with the pool's
+    # toolchain and no credential but its pass token. git.mkz.me's testaroo and
+    # ai-nexus use pi, GitHub's testaroo Claude Code.
     sandboxes:
       enabled: true
       # Declared in charts/apps/ai-nexus-sandboxes.go.
@@ -172,7 +152,9 @@ data:
       maxRunning: 1
       pools:
         - name: rust
-          # No tag, as for the runner pool: it follows the chart's appVersion.
+          # No tag: it follows the chart's appVersion, as the review runners'
+          # image does, so the pool moves with homelab-oci/ai-nexus in
+          # versions.yaml and needs no entry of its own.
           image:
             repository: registry.mkz.me/mycroft/ai-nexus-runner-rust
           # jobTimeoutSecs stays 10 minutes above it, the time to start.
