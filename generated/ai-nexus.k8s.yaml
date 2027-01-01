@@ -186,7 +186,7 @@ data:
 
     # Sandboxes (ADR-0022 of ai-nexus): a change pass in pi on one of these pools
     # runs in a Job of its own instead of on the pool's runners, with no
-    # credential but its pass token. Only git.mkz.me's testaroo uses pi.
+    # credential but its pass token. git.mkz.me's testaroo and ai-nexus use pi.
     sandboxes:
       enabled: true
       # Declared in charts/apps/ai-nexus-sandboxes.go.
@@ -309,9 +309,11 @@ data:
       # Passes took 3 to 10 turns (14 passes, PostgreSQL support included);
       # 30 stops a runaway session well before the default 100.
       claude_max_turns = 30
-      # Change jobs, as on testaroo; they keep the default 100 turns.
+      # Change jobs, as on testaroo; they keep the default 100 turns, and run in
+      # pi on the local model, each in a sandbox.
       changes = true
       pool = "rust"
+      change_engine = "pi"
       # Approves a pull request without findings, and requests changes on a
       # major one. Not merged on approval: a person still merges.
       max_verdict = "approve"
@@ -433,7 +435,7 @@ spec:
         kind: HelmRepository
         name: homelab-oci
         namespace: flux-system
-      version: 0.1.35
+      version: 0.1.36
   install:
     createNamespace: false
     skipCRDs: false
